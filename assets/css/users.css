@@ -1,0 +1,705 @@
+/* =========================================================
+   MDRRMO USER MANAGEMENT
+========================================================= */
+
+.users-page {
+    padding: 28px 26px 40px;
+}
+
+
+/* =========================================================
+   PAGE INTRO
+========================================================= */
+
+.users-intro {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 30px;
+    margin-bottom: 24px;
+}
+
+.users-intro h3 {
+    margin: 6px 0 6px;
+    color: #10233f;
+    font-size: 28px;
+    line-height: 1.2;
+}
+
+.users-intro p {
+    margin: 0;
+    max-width: 760px;
+    color: #5d6b7d;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   ADD USER BUTTON
+========================================================= */
+
+.add-user-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-height: 42px;
+    padding: 0 18px;
+
+    border: 0;
+    border-radius: 6px;
+
+    background: #102a49;
+    color: #ffffff;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+.add-user-button span {
+    font-size: 20px;
+    line-height: 1;
+}
+
+.add-user-button:hover {
+    background: #173b63;
+    transform: translateY(-1px);
+}
+
+
+/* =========================================================
+   SUMMARY CARDS
+========================================================= */
+
+.user-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.user-summary-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    min-height: 105px;
+    padding: 18px;
+
+    background: #ffffff;
+    border: 1px solid #dfe5ec;
+    border-radius: 7px;
+
+    box-shadow: 0 2px 7px rgba(16, 35, 63, 0.04);
+}
+
+.summary-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+
+    flex-shrink: 0;
+
+    border-radius: 7px;
+
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.summary-icon.navy {
+    background: #e8eef5;
+    color: #102a49;
+}
+
+.summary-icon.green {
+    background: #e8f6ee;
+    color: #218653;
+}
+
+.summary-icon.orange {
+    background: #fff0e8;
+    color: #d85b20;
+}
+
+.summary-icon.teal {
+    background: #e5f5f5;
+    color: #147777;
+}
+
+.user-summary-card span {
+    display: block;
+
+    margin-bottom: 3px;
+
+    color: #6b7788;
+
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+}
+
+.user-summary-card strong {
+    display: block;
+
+    color: #10233f;
+
+    font-size: 25px;
+    line-height: 1.1;
+}
+
+.user-summary-card small {
+    display: block;
+
+    margin-top: 4px;
+
+    color: #8792a1;
+
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   USERS TABLE CARD
+========================================================= */
+
+.users-table-card {
+    overflow: hidden;
+    margin-bottom: 22px;
+}
+
+
+/* =========================================================
+   USER TOOLS
+========================================================= */
+
+.user-tools {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    width: 190px;
+    height: 36px;
+
+    padding: 0 10px;
+
+    border: 1px solid #d7dee7;
+    border-radius: 5px;
+
+    background: #ffffff;
+}
+
+.search-box span {
+    color: #7c8795;
+    font-size: 17px;
+}
+
+.search-box input {
+    width: 100%;
+
+    border: 0;
+    outline: none;
+
+    color: #24364e;
+
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.search-box input::placeholder {
+    color: #9ba5b2;
+}
+
+.filter-select {
+    height: 36px;
+
+    padding: 0 28px 0 10px;
+
+    border: 1px solid #d7dee7;
+    border-radius: 5px;
+
+    background: #ffffff;
+
+    color: #3f4d60;
+
+    font-family: inherit;
+    font-size: 12px;
+
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   TABLE
+========================================================= */
+
+.users-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.users-table {
+    width: 100%;
+    min-width: 1050px;
+
+    border-collapse: collapse;
+
+    font-size: 12px;
+}
+
+.users-table thead {
+    background: #f5f7fa;
+}
+
+.users-table th {
+    padding: 13px 16px;
+
+    border-bottom: 1px solid #dce2e9;
+
+    color: #667386;
+
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+
+    text-align: left;
+    white-space: nowrap;
+}
+
+.users-table td {
+    padding: 14px 16px;
+
+    border-bottom: 1px solid #edf0f4;
+
+    color: #34455c;
+
+    vertical-align: middle;
+}
+
+.users-table tbody tr {
+    transition: background 0.15s ease;
+}
+
+.users-table tbody tr:hover {
+    background: #fafbfd;
+}
+
+.users-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+
+/* =========================================================
+   USER INFORMATION
+========================================================= */
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 190px;
+}
+
+.user-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: #e8eef5;
+    color: #17385d;
+
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.user-info strong {
+    display: block;
+
+    margin-bottom: 3px;
+
+    color: #1b304c;
+
+    font-size: 12px;
+}
+
+.user-info span {
+    display: block;
+
+    color: #8994a2;
+
+    font-size: 10px;
+}
+
+
+/* =========================================================
+   ROLE BADGES
+========================================================= */
+
+.role-badge {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 5px 9px;
+
+    border-radius: 4px;
+
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.role-badge.administrator {
+    background: #e9eef7;
+    color: #294f80;
+}
+
+.role-badge.dispatcher {
+    background: #fff0e6;
+    color: #c65a1c;
+}
+
+.role-badge.responder {
+    background: #e8f5ef;
+    color: #27784f;
+}
+
+
+/* =========================================================
+   AGENCY / EMAIL
+========================================================= */
+
+.agency-name {
+    color: #405169;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.user-email {
+    color: #687589;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.last-login {
+    color: #687589;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   USER STATUS
+========================================================= */
+
+.user-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.status-indicator {
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+}
+
+.user-status.active {
+    color: #25804f;
+}
+
+.user-status.active .status-indicator {
+    background: #2fa66a;
+}
+
+.user-status.inactive {
+    color: #87909c;
+}
+
+.user-status.inactive .status-indicator {
+    background: #a8afb8;
+}
+
+
+/* =========================================================
+   ACTION BUTTONS
+========================================================= */
+
+.user-actions {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.action-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 29px;
+    height: 29px;
+
+    border: 1px solid #dce2e9;
+    border-radius: 4px;
+
+    background: #ffffff;
+
+    color: #657287;
+
+    font-size: 13px;
+
+    cursor: pointer;
+
+    transition:
+        background 0.15s ease,
+        border-color 0.15s ease,
+        color 0.15s ease;
+}
+
+.action-button:hover {
+    background: #f3f6f9;
+}
+
+.action-button.edit:hover {
+    border-color: #9db4cf;
+    color: #1e4c78;
+}
+
+.action-button.view:hover {
+    border-color: #a6cbbb;
+    color: #27784f;
+}
+
+.action-button.more:hover {
+    border-color: #c4cbd4;
+    color: #243b59;
+}
+
+
+/* =========================================================
+   TABLE FOOTER
+========================================================= */
+
+.users-table-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 14px 16px;
+
+    border-top: 1px solid #edf0f4;
+
+    color: #7b8796;
+
+    font-size: 11px;
+}
+
+.users-table-footer strong {
+    color: #34465e;
+}
+
+
+/* =========================================================
+   PAGINATION
+========================================================= */
+
+.pagination {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.pagination button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 29px;
+    height: 29px;
+
+    border: 1px solid #dce2e9;
+    border-radius: 4px;
+
+    background: #ffffff;
+
+    color: #627084;
+
+    font-size: 13px;
+
+    cursor: pointer;
+}
+
+.pagination button:hover:not(:disabled) {
+    background: #f2f5f8;
+}
+
+.pagination button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.pagination button.current-page {
+    background: #102a49;
+    border-color: #102a49;
+    color: #ffffff;
+}
+
+
+/* =========================================================
+   ROLES & PERMISSIONS
+========================================================= */
+
+.access-card {
+    margin-bottom: 22px;
+}
+
+.roles-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.role-information {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+
+    padding: 17px;
+
+    border: 1px solid #e0e5eb;
+    border-radius: 6px;
+
+    background: #fafbfd;
+}
+
+.role-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 38px;
+    height: 38px;
+
+    flex-shrink: 0;
+
+    border-radius: 6px;
+
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.role-icon.administrator {
+    background: #e8eef7;
+    color: #2b537f;
+}
+
+.role-icon.dispatcher {
+    background: #fff0e7;
+    color: #c65b20;
+}
+
+.role-icon.responder {
+    background: #e7f5ee;
+    color: #287b51;
+}
+
+.role-information strong {
+    display: block;
+
+    margin-bottom: 5px;
+
+    color: #233a57;
+
+    font-size: 13px;
+}
+
+.role-information p {
+    margin: 0;
+
+    color: #748092;
+
+    font-size: 11px;
+    line-height: 1.55;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1200px) {
+
+    .user-summary-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .roles-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+@media (max-width: 900px) {
+
+    .users-intro {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .user-tools {
+        flex-wrap: wrap;
+    }
+
+}
+
+
+@media (max-width: 700px) {
+
+    .users-page {
+        padding: 20px 15px 30px;
+    }
+
+    .user-summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .user-tools {
+        width: 100%;
+    }
+
+    .search-box {
+        width: 100%;
+    }
+
+    .filter-select {
+        flex: 1;
+    }
+
+}

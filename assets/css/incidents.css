@@ -1,0 +1,536 @@
+/* =========================================================
+   INCIDENT REPORTS PAGE
+========================================================= */
+
+.incident-page-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 28px;
+}
+
+.incident-page-header h1 {
+    margin: 6px 0 8px;
+    font-size: 30px;
+    font-weight: 700;
+    color: #162b4d;
+}
+
+.incident-page-header p {
+    margin: 0;
+    color: #6b7788;
+    font-size: 14px;
+}
+
+.incident-create-button {
+    border: none;
+    border-radius: 7px;
+    padding: 12px 18px;
+    background: #e67e22;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.incident-create-button:hover {
+    opacity: 0.9;
+}
+
+
+/* =========================================================
+   SUMMARY CARDS
+========================================================= */
+
+.incident-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.incident-summary-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    background: #ffffff;
+    border: 1px solid #e5e9ef;
+    border-radius: 10px;
+}
+
+.summary-icon {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.summary-icon.total {
+    background: #eaf0f8;
+    color: #1c426f;
+}
+
+.summary-icon.active {
+    background: #e8f4ef;
+    color: #18794e;
+}
+
+.summary-icon.pending {
+    background: #fff3df;
+    color: #c96d00;
+}
+
+.summary-icon.completed {
+    background: #eaf6ed;
+    color: #25834d;
+}
+
+.incident-summary-card div:last-child {
+    min-width: 0;
+}
+
+.incident-summary-card span {
+    display: block;
+    margin-bottom: 5px;
+    color: #778397;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+}
+
+.incident-summary-card strong {
+    display: block;
+    color: #172c4d;
+    font-size: 25px;
+    line-height: 1;
+}
+
+.incident-summary-card small {
+    display: block;
+    margin-top: 6px;
+    color: #8a94a3;
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   TABLE CARD
+========================================================= */
+
+.incident-table-card {
+    background: #ffffff;
+    border: 1px solid #e5e9ef;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.incident-table-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 24px;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.incident-table-header h3 {
+    margin: 5px 0 0;
+    color: #172c4d;
+    font-size: 19px;
+}
+
+.record-count {
+    color: #7d8998;
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   FILTERS
+========================================================= */
+
+.incident-filters {
+    display: grid;
+    grid-template-columns: minmax(250px, 1fr) 190px 170px auto;
+    gap: 10px;
+    padding: 18px 24px;
+    background: #f8fafc;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.search-wrapper {
+    position: relative;
+}
+
+.search-icon {
+    position: absolute;
+    top: 50%;
+    left: 13px;
+    transform: translateY(-50%);
+    color: #8a95a5;
+    font-size: 18px;
+}
+
+.search-wrapper input,
+.filter-group select {
+    width: 100%;
+    height: 42px;
+    box-sizing: border-box;
+    border: 1px solid #d9dfe7;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #344054;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+}
+
+.search-wrapper input {
+    padding: 0 14px 0 38px;
+}
+
+.filter-group select {
+    padding: 0 12px;
+}
+
+.search-wrapper input:focus,
+.filter-group select:focus {
+    border-color: #486b94;
+    box-shadow: 0 0 0 2px rgba(72, 107, 148, 0.1);
+}
+
+.filter-button {
+    height: 42px;
+    padding: 0 18px;
+    border: none;
+    border-radius: 6px;
+    background: #183b63;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   TABLE
+========================================================= */
+
+.incident-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.incident-table {
+    width: 100%;
+    min-width: 1150px;
+    border-collapse: collapse;
+}
+
+.incident-table th {
+    padding: 13px 16px;
+    background: #f8fafc;
+    border-bottom: 1px solid #e5e9ef;
+    color: #6f7b8b;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.incident-table td {
+    padding: 15px 16px;
+    border-bottom: 1px solid #edf0f4;
+    color: #445164;
+    font-size: 12px;
+    vertical-align: middle;
+}
+
+.incident-table tbody tr:hover {
+    background: #fafbfd;
+}
+
+.incident-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.incident-id {
+    color: #214d7a;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.date-time strong {
+    display: block;
+    color: #344054;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.date-time span {
+    display: block;
+    margin-top: 3px;
+    color: #8a95a5;
+    font-size: 11px;
+}
+
+.incident-type-cell {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 160px;
+    color: #344054;
+    font-weight: 600;
+}
+
+.incident-type-icon {
+    width: 34px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 5px;
+    font-size: 8px;
+    font-weight: 800;
+}
+
+.incident-type-icon.accident {
+    background: #fff0e5;
+    color: #d96d19;
+}
+
+.incident-type-icon.medical {
+    background: #e9f2ff;
+    color: #2865a3;
+}
+
+.incident-type-icon.transfer {
+    background: #eaf7f4;
+    color: #26766a;
+}
+
+.incident-type-icon.fire {
+    background: #ffe9e7;
+    color: #c44339;
+}
+
+.location-cell {
+    color: #526072;
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   PRIORITY BADGES
+========================================================= */
+
+.priority-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 55px;
+    padding: 5px 8px;
+    border-radius: 20px;
+    font-size: 9px;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.priority-badge.critical {
+    background: #fde8e7;
+    color: #bd3029;
+}
+
+.priority-badge.high {
+    background: #fff0df;
+    color: #c66a0a;
+}
+
+.priority-badge.medium {
+    background: #fff7d9;
+    color: #967600;
+}
+
+.priority-badge.low {
+    background: #edf3f7;
+    color: #657687;
+}
+
+
+/* =========================================================
+   STATUS BADGES
+========================================================= */
+
+.incident-status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 9px;
+    border-radius: 20px;
+    font-size: 9px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.status-dot-small {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.incident-status-badge.active {
+    background: #eaf7ef;
+    color: #21834e;
+}
+
+.incident-status-badge.responding {
+    background: #e9f2ff;
+    color: #2865a3;
+}
+
+.incident-status-badge.dispatched {
+    background: #fff2df;
+    color: #c56d0b;
+}
+
+.incident-status-badge.completed {
+    background: #edf1f4;
+    color: #65727e;
+}
+
+
+/* =========================================================
+   VIEW BUTTON
+========================================================= */
+
+.view-button {
+    padding: 7px 12px;
+    border: 1px solid #d4dce5;
+    border-radius: 5px;
+    background: #ffffff;
+    color: #244b72;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.view-button:hover {
+    background: #f2f6fa;
+}
+
+
+/* =========================================================
+   PAGINATION
+========================================================= */
+
+.incident-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 24px;
+    border-top: 1px solid #edf0f4;
+    color: #7c8796;
+    font-size: 12px;
+}
+
+.pagination-buttons {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.pagination-buttons button {
+    min-width: 32px;
+    height: 32px;
+    padding: 0 8px;
+    border: 1px solid #d9dfe7;
+    border-radius: 5px;
+    background: #ffffff;
+    color: #536173;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.pagination-buttons button:hover:not(:disabled) {
+    background: #f4f7fa;
+}
+
+.pagination-buttons button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.pagination-buttons .pagination-active {
+    background: #183b63;
+    border-color: #183b63;
+    color: #ffffff;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1100px) {
+
+    .incident-summary-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .incident-filters {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .search-wrapper {
+        grid-column: 1 / -1;
+    }
+
+}
+
+
+@media (max-width: 700px) {
+
+    .incident-page-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .incident-create-button {
+        width: 100%;
+    }
+
+    .incident-summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .incident-filters {
+        grid-template-columns: 1fr;
+    }
+
+    .search-wrapper {
+        grid-column: auto;
+    }
+
+    .incident-table-header {
+        align-items: flex-start;
+        gap: 10px;
+        flex-direction: column;
+    }
+
+    .incident-pagination {
+        align-items: flex-start;
+        gap: 15px;
+        flex-direction: column;
+    }
+    
+
+}
